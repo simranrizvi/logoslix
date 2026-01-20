@@ -1,180 +1,219 @@
 "use client";
+import React, { useState } from 'react';
+import Link from "next/link";
+import { 
+  Monitor, Palette, CreditCard, Layout, FileText, 
+  ShoppingCart, Globe, Share2, Search, Target, Layers,
+  CheckCircle2, Phone, MessageCircle,Shield,Star,Crown
+} from 'lucide-react';
 
-import { useState, useEffect } from "react";
-import Image from "next/image";
 import { motion } from "framer-motion";
-import { Check } from "lucide-react";
 
-/* =======================
-   STATIC DATA
-======================= */
+const PricingPage = () => {
+  // 1. State for Dynamic Tabs
+  const [activeTab, setActiveTab] = useState('WEB DESIGN');
 
-const SERVICES = [
-  { name: "Web Design", price: "$299", desc: "Premium UI/UX" },
-  { name: "Logo Design", price: "$99", desc: "Brand Identity" },
-  { name: "Business Cards", price: "$49", desc: "Print Ready" },
-  { name: "Branding", price: "$199", desc: "Full Strategy" },
-];
+  // 2. Pricing Data
+ const pricingData = {
+  'WEB DESIGN': [
+    { name: 'BASIC', price: '599', features: ['Up To 3 Web Pages', 'Responsive Layout'] },
+    { name: 'STANDARD', price: '999', features: ['Up To 7 Pages', 'SEO Ready'] },
+    { name: 'PREMIUM', price: '1499', features: ['Up To 12 Pages', 'Unlimited Revisions'] },
+  ],
 
-const COMBO_PLANS = [
-  {
-    title: "Silver VIP",
-    price: "399",
-    desc: "For solopreneurs who need a professional start.",
-    features: [
-      "02 Logo Concepts",
-      "250 Business Cards",
-      "Single Web Page",
-      "Web Copy (Text)",
-    ],
-  },
-  {
-    title: "Gold VIP",
-    price: "799",
-    popular: true,
-    desc: "For growing brands focused on high-end presence.",
-    features: [
-      "05 Logo Concepts",
-      "500 Business Cards",
-      "Multi-Page Website",
-      "SMM Basic Setup",
-    ],
-  },
-  {
-    title: "Platinum VIP",
-    price: "999",
-    desc: "Complete digital dominance for elite leaders.",
-    features: [
-      "Premium Branding",
-      "E-commerce Website",
-      "Google SEO Setup",
-      "Zoho Business Email",
-    ],
-  },
-];
+  'LOGO DESIGN': [
+    { name: 'STARTER', price: '199', features: ['2 Concepts', '2 Revisions'] },
+    { name: 'PRO', price: '399', features: ['4 Concepts', 'Unlimited Revisions'] },
+    { name: 'ENTERPRISE', price: '699', features: ['8 Concepts', 'Brand Kit'] },
+  ],
 
-export default function VIPPricingPage() {
+  'BUSINESS CARDS': [
+    { name: 'BASIC', price: '99', features: ['1 Design', 'Print Ready'] },
+    { name: 'STANDARD', price: '199', features: ['2 Designs', 'Both Sides'] },
+    { name: 'PREMIUM', price: '299', features: ['3 Designs', 'Premium Finish'] },
+  ],
+
+  'BRANDING': [
+    { name: 'STARTER', price: '499', features: ['Logo', 'Color Palette'] },
+    { name: 'STANDARD', price: '999', features: ['Logo', 'Stationery'] },
+    { name: 'PREMIUM', price: '1499', features: ['Full Brand Kit'] },
+  ],
+
+  'WEB CONTENT': [
+    { name: 'BASIC', price: '149', features: ['3 Pages Content'] },
+    { name: 'STANDARD', price: '299', features: ['7 Pages Content'] },
+    { name: 'PREMIUM', price: '499', features: ['SEO Optimized Content'] },
+  ],
+
+  'ECOMMERCE STORE': [
+    { name: 'STARTER', price: '999', features: ['10 Products', 'Payment Setup'] },
+    { name: 'STANDARD', price: '1999', features: ['50 Products', 'Admin Panel'] },
+    { name: 'PREMIUM', price: '2999', features: ['Unlimited Products'] },
+  ],
+
+  'DOMAIN AND HOSTING': [
+    { name: 'BASIC', price: '99', features: ['1 Year Domain'] },
+    { name: 'STANDARD', price: '199', features: ['Domain + Hosting'] },
+    { name: 'PREMIUM', price: '299', features: ['SSL + Email'] },
+  ],
+
+  'SMM': [
+    { name: 'STARTER', price: '299', features: ['5 Posts / Week'] },
+    { name: 'STANDARD', price: '599', features: ['Daily Posts'] },
+    { name: 'PREMIUM', price: '999', features: ['Ads + Analytics'] },
+  ],
+
+  'SEO': [
+    { name: 'BASIC', price: '399', features: ['On Page SEO'] },
+    { name: 'STANDARD', price: '699', features: ['On + Off Page'] },
+    { name: 'PREMIUM', price: '999', features: ['Monthly Reports'] },
+  ],
+
+  'PPC': [
+    { name: 'STARTER', price: '299', features: ['Google Ads Setup'] },
+    { name: 'STANDARD', price: '599', features: ['Ads + Optimization'] },
+    { name: 'PREMIUM', price: '999', features: ['Scaling Campaigns'] },
+  ],
+
+  'COMBO PLAN': [
+    { name: 'STARTER', price: '1499', features: ['Web + Logo'] },
+    { name: 'STANDARD', price: '2499', features: ['Web + Logo + SEO'] },
+    { name: 'PREMIUM', price: '3499', features: ['All Services Included'] },
+  ],
+};
+
+
+  const tabs = [
+    { id: 'WEB DESIGN', icon: <Monitor size={16} /> },
+    { id: 'LOGO DESIGN', icon: <Palette size={16} /> },
+    { id: 'BUSINESS CARDS', icon: <CreditCard size={16} /> },
+    { id: 'BRANDING', icon: <Layers size={16} /> },
+    { id: 'WEB CONTENT', icon: <FileText size={16} /> },
+    { id: 'ECOMMERCE STORE', icon: <ShoppingCart size={16} /> },
+    { id: 'DOMAIN AND HOSTING', icon: <Globe size={16} /> },
+    { id: 'SMM', icon: <Share2 size={16} /> },
+    { id: 'SEO', icon: <Search size={16} /> },
+    { id: 'PPC', icon: <Target size={16} /> },
+    { id: 'COMBO PLAN', icon: <Layout size={16} /> },
+  ];
+
   return (
-    <main className="font-sans bg-white text-black min-h-screen">
-      {/* ================= HEADER (NO HEADING) ================= */}
-     <section 
-        className="relative pt-3 pb-40 px-6 text-center bg-cover bg-fixed bg-center"
-        style={{
-          backgroundImage: "url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80')",
-        }}
-      >
-        
-         
+    <div className="min-h-screen bg-white font-sans">
+      
+      {/* HERO SECTION */}
+      <section 
+  className="
+    relative min-h-[80vh] px-6 
+    flex items-center justify-center 
+    text-center bg-cover bg-fixed bg-center
+  "
+  style={{
+    backgroundImage:
+      "url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80')",
+  }}
+>
+  {/* Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent"></div>
 
-        <div className="relative z-10 max-w-5xl mx-auto mt-30">
-          <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                  >
-                    <span className="text-[#f58b10] text-[12px] font-black uppercase tracking-[0.6em] mb-4 block">
-                      Premium Agency Experience
-                    </span>
-                    <h1 className="text-white text-5xl md:text-8xl font-[1000] tracking-tighter mb-16  leading-[0.9] uppercase">
-                      Pricing <br /> <span className="text-[#f58b10] italic"></span>
-                    </h1>
-                  </motion.div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-[15px] bg-white/20 border border-white/30 shadow-2xl">
-            {SERVICES.map((service, i) => (
-              <div
-                key={i}
-                className="bg-white p-6 hover:bg-orange-50 transition-colors cursor-pointer"
+  {/* Content */}
+  <div className="relative z-10 max-w-5xl mx-auto">
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+    >
+      <span className="text-[#f58b10] text-[12px] font-black uppercase tracking-[0.6em] mb-4 block">
+        Premium Agency Experience
+      </span>
+
+      <h1 className="text-white text-5xl md:text-8xl font-[1000] tracking-tighter leading-[0.9] uppercase">
+        Pricing
+      </h1>
+      <p className="text-white/80 max-w-2xl mx-auto mt-8 text-base md:text-lg">
+  Simple, transparent pricing designed to match your goals.  
+  No hidden fees  just premium digital solutions that deliver results.
+</p>
+    </motion.div>
+  </div>
+</section>
+
+
+      {/* PRICING SECTION */}
+      <section className="py-16 bg-white">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-2xl font-bold text-gray-800 uppercase">Invest In Your Brand With Confidence</h2>
+          <h3 className="text-3xl font-black text-[#f58b10] mt-2 mb-4 uppercase">
+            Clear Pricing. No Surprises. Only Results.
+          </h3>
+          <p className="text-gray-500 mb-10">We Provide The Most Flexible Design Packages</p>
+
+          {/* DYNAMIC TABS */}
+          <div className="flex flex-wrap justify-center gap-2 mb-12 max-w-5xl mx-auto">
+            {tabs.map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                className={`px-4 py-2 cursor-pointer text-xs font-bold border transition-all duration-300 flex items-center gap-2
+                  ${activeTab === tab.id 
+                    ? 'bg-[#f58b10] text-white border-[#f58b10]' 
+                    : 'text-gray-700 border-[#f58b10] hover:bg-[#f58b10] hover:text-white'}`}
               >
-                <h4 className="text-[#f58b10] font-black text-xs uppercase tracking-widest mb-1">
-                  {service.name}
-                </h4>
-                <p className="text-gray-600 text-[10px] uppercase font-bold mb-2">
-                  {service.desc}
-                </p>
-                <p className="text-xl font-black">{service.price}</p>
+                {tab.icon} {tab.id}
+              </button>
+            ))}
+          </div>
+
+          {/* PRICING CARDS */}
+          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            {(pricingData[activeTab] || pricingData['WEB DESIGN']).map((plan, index) => (
+              <div key={index} className=" border-2 border-[#f58b10] rounded-sm p-8 relative
+    transition-all duration-300 ease-out shadow-2xl
+    hover:-translate-y-3 hover:shadow-2xl
+    flex flex-col items-center">
+                {/* Icon based on plan index */}
+                <div className="mb-4">
+                    {index === 0 && <Shield size={48} className="text-orange-500" />}
+                    {index === 1 && <Star size={48} className="text-orange-500" />}
+                    {index === 2 && <Crown size={48} className="text-orange-500" />}
+                </div>
+
+                <h4 className="text-2xl font-bold text-gray-800 mb-2">{plan.name}</h4>
+                <div className="text-4xl font-black text-[#f58b10] mb-6">${plan.price}</div>
+
+                <ul className="text-left w-full space-y-3 mb-8">
+                  {plan.features.map((feature, idx) => (
+                    <li key={idx} className="flex items-start gap-2 text-sm text-gray-600 border-l-2 border-[#f58b10] pl-3">
+                      <CheckCircle2 size={14} className="text-[#f58b10] mt-0.5 shrink-0" />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+
+                <Link href="/contact">
+  <button className="bg-[#f58b10] cursor-pointer text-white font-bold py-3 px-10 rounded-full hover:bg-opacity-90 transition-all mt-auto">
+    Book Now
+  </button>
+</Link>
+
+                <div className="mt-6 w-full pt-4 border-t flex justify-between text-[10px] font-bold text-gray-700">
+                    <div className="flex flex-col items-start leading-tight">
+                        <span>SPEAK WITH US?</span>
+                        <span className="text-blue-600">(240) 319-4630</span>
+                    </div>
+                    <div className="flex flex-col items-end leading-tight">
+                        <span>WANT TO DISCUSS</span>
+                        <span className="text-blue-600 uppercase">Live Chat Now</span>
+                    </div>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ================= PRICING ================= */}
-      <section className="max-w-7xl mx-auto px-6 -mt-24 pb-24">
-        <div className="grid md:grid-cols-3 gap-7 shadow-[0_20px_50px_rgba(0,0,0,0.1)] border border-gray-100">
-          {COMBO_PLANS.map((plan, i) => (
-            <motion.article
-              key={i}
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.25, ease: "easeOut" }}
-              className={`relative bg-white p-10 flex flex-col border-r last:border-r-0 border-gray-100 will-change-transform ${
-                plan.popular ? "ring-4 ring-[#f58b10] z-10 shadow-2xl" : ""
-              }`}
-            >
-              {plan.popular && (
-                <div className="absolute top-0 left-0 w-full bg-[#f58b10] text-white text-[10px] font-black py-2 text-center uppercase tracking-[0.2em]">
-                  Most Popular
-                </div>
-              )}
-
-              <div className="text-center mt-4">
-                <h3 className="text-2xl font-black uppercase tracking-tighter mb-4">
-                  {plan.title}
-                </h3>
-
-                <p className="text-gray-500 text-sm h-12 mb-8 leading-relaxed font-medium">
-                  {plan.desc}
-                </p>
-
-                <div className="mb-8">
-                  <span className="text-xl font-bold align-top mt-2 inline-block">
-                    $
-                  </span>
-                  <span className="text-6xl font-black tracking-tighter">
-                    {plan.price}
-                  </span>
-                  <p className="text-gray-400 text-[10px] font-bold uppercase mt-2">
-                    Per Month, Paid Yearly (USD)
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  className={`w-full py-4 font-black uppercase text-xs tracking-widest transition-all border-2 mb-10 focus:outline-none focus:ring-2 focus:ring-[#f58b10]/40 ${
-                    plan.popular
-                      ? "bg-[#f58b10] border-[#f58b10] text-white hover:bg-transparent hover:text-[#f58b10]"
-                      : "bg-transparent border-[#f58b10] text-[#f58b10] hover:bg-[#f58b10] hover:text-white"
-                  }`}
-                >
-                  Get Started
-                </button>
-              </div>
-
-              <div className="space-y-4 border-t border-gray-100 pt-8">
-                <p className="text-[10px] font-black uppercase text-gray-400 tracking-widest mb-4">
-                  What's Included:
-                </p>
-                {plan.features.map((feature, idx) => (
-                  <div
-                    key={idx}
-                    className="flex items-center gap-3 text-sm font-medium text-gray-700"
-                  >
-                    <Check size={16} className="text-[#f58b10]" strokeWidth={3} />
-                    {feature}
-                  </div>
-                ))}
-              </div>
-            </motion.article>
-          ))}
-        </div>
-      </section>
-
-      {/* ================= FOOTER ================= */}
-      <footer className="bg-gray-50 py-10 border-t border-gray-200 text-center">
-        <p className="text-gray-400 text-[10px] font-bold uppercase tracking-[0.5em]">
-         
-        </p>
-      </footer>
-    </main>
+      
+    </div>
   );
-}
+};
+
+export default PricingPage;
