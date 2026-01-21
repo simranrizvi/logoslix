@@ -32,7 +32,7 @@ export default function VIPContactPage() {
             <span className="text-[#f58b10] text-[12px] font-black uppercase tracking-[0.6em] mb-4 block">
               Premium Agency Experience
             </span>
-            <h1 className="text-white text-5xl md:text-8xl font-[1000] tracking-tighter mb-16 leading-[0.9] uppercase">
+            <h1 className="text-primary text-5xl md:text-6xl font-[1000] tracking-tighter mb-16 leading-[0.9] uppercase">
               Contact Us <br /> <span className="text-[#f58b10] italic"></span>
             </h1>
           </motion.div>

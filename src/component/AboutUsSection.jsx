@@ -2,6 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
+import Link from "next/link";
 import { ArrowRight, Award, Star, Trophy, Medal, CheckCircle  } from 'lucide-react';
 
 const AboutUsSection = () => {
@@ -60,7 +61,7 @@ const AboutUsSection = () => {
     <motion.li 
       key={index}
       variants={itemVariants} 
-      className="flex items-center gap-3 text-gray-600 text-[14px] "
+      className="flex items-center gap-3 text-gray-600 text-[15px] "
     >
       <item.icon size={20} className="text-[#F98E20] fill-[#F98E20]/20" />
       {item.text}
@@ -69,14 +70,16 @@ const AboutUsSection = () => {
 </motion.ul>
 
 
-          <motion.button 
-            variants={itemVariants}
-            className="group relative px-8 py-3 bg-[#f58b10]  text-white font-bold rounded flex items-center gap-3 overflow-hidden shadow-lg hover:pr-12 transition-all active:scale-95"
-          >
-            Learn More
-            <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
-            <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
-          </motion.button>
+         <Link href="/about" passHref>
+  <motion.a
+    variants={itemVariants}
+    className="group relative px-8 py-3 bg-[#f58b10] text-white font-bold rounded flex items-center gap-3 overflow-hidden shadow-lg hover:pr-12 transition-all active:scale-95"
+  >
+    Learn More
+    <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+    <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+  </motion.a>
+</Link>
         </motion.div>
 
         {/* Right Side: Animated VIP Images */}
