@@ -7,22 +7,22 @@ import { Code2, Globe, Activity } from "lucide-react"; // Changed Smartphone -> 
 const services = [
   {
     icon: <Code2 className="w-10 h-10 text-white" />,
-    title: "Customer-Centric Approach",
-    desc: "Tailoring services to unique customer needs for personalized solutions.",
+    title: "Creative & Strategic Solutions",
+    desc: "We deliver modern design and data-driven digital strategies that help brands grow and succeed. Every project is carefully planned to align with your business goals and target audience.",
     bgImage: "url('/shape-1.webp')",
     iconBg: "bg-primary w-16 h-16 flex items-center justify-center ", // increased area
   },
   {
     icon: <Globe className="w-10 h-10 text-white" />,
-    title: "Quality and Reliability",
-    desc: "Ensuring consistent high-quality, reliable service delivery for customer satisfaction.",
+    title: " Quality-Driven Results",
+    desc: "We focus on high-quality designs, clean and scalable code, and on-time project delivery. Client satisfaction and long-term results are at the core of everything we do.",
     bgImage: "url('/shape-1.webp')",
     iconBg: "bg-primary w-16 h-16 flex items-center justify-center ",
   },
   {
     icon: <Activity className="w-10 h-10 text-white" />,
-    title: "Innovation and Adaptability",
-    desc: "Embracing innovation to evolve and offer cutting-edge solutions for clients.",
+    title: " Innovation & Growth",
+    desc: "By leveraging the latest technologies, trends, and creative ideas, we help your business stand out in the digital landscape, attract the right audience, and achieve measurable growth.",
     bgImage: "url('/shape-1.webp')",
     iconBg: "bg-primary w-16 h-16 flex items-center justify-center ",
   },
@@ -52,7 +52,7 @@ const Service = () => {
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10" />
 
               {/* Content */}
-              <div className="relative p-8 py-14 flex flex-col h-full z-20">
+              <div className="relative p-8 py-6 flex flex-col h-full z-20">
                 <div className="flex items-start gap-6 mb-6">
                   {/* Icon left with bigger background area */}
                   <div className={`flex-shrink-0 ${service.iconBg} group-hover:bg--600 transition-all duration-500`}>
@@ -66,7 +66,7 @@ const Service = () => {
                 </div>
 
                 {/* Paragraph below */}
-                <p className="text-accent text-[16px] group-hover:text-white/90 transition-colors duration-500">
+                <p className="text-accent text-[14px] group-hover:text-white/90 transition-colors duration-500">
                   {service.desc}
                 </p>
               </div>

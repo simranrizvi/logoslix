@@ -37,11 +37,11 @@ const FAQ = () => {
           viewport={{ once: true }}
           className="text-center max-w-2xl mx-auto mb-16"
         >
-          <p className="text-[#ff6900] font-bold tracking-widest text-xs uppercase mb-4">
+          <p className="text-[#f58b10]  font-bold tracking-widest text-xs uppercase mb-4">
             Help & Support
           </p>
-          <h2 className="text-4xl font-bold text-gray-900">
-            Frequently Asked <span className="text-[#ff6900]">Questions</span>
+          <h2 className="text-5xl font-bold text-gray-900">
+            Frequently Asked <span className="text-[#f58b10] ">Questions</span>
           </h2>
         </motion.div>
 
@@ -65,7 +65,7 @@ const FAQ = () => {
                   <span className="font-semibold text-gray-800">
                     {faq.question}
                   </span>
-                  <span className="text-[#ff6900]">
+                  <span className="text-[#f58b10] ">
                     {open === index ? <Minus size={18} /> : <Plus size={18} />}
                   </span>
                 </button>
@@ -108,7 +108,7 @@ const FAQ = () => {
                 transition={{ repeat: Infinity, duration: 4 }}
                 className="mt-6 flex items-center gap-4 bg-[#fff4ec] p-4 rounded-2xl"
               >
-                <div className="w-12 h-12 bg-[#ff6900] rounded-xl flex items-center justify-center text-white">
+                <div className="w-12 h-12 bg-[#f58b10]  rounded-xl flex items-center justify-center text-white">
                   <Headphones size={22} />
                 </div>
                 <div>

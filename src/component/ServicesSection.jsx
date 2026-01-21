@@ -77,7 +77,7 @@ export default function ServicesSection() {
         >
          
           <h2 className="text-4xl md:text-5xl font-bold mt-4 text-gray-900">
-            What We <span className="text-[#f58b10]">Offer</span>
+            What We <span className="text-[#f58b10] ">Offer</span>
           </h2>
           <p className="max-w-2xl mx-auto mt-4 text-gray-600 text-lg">
             Smart, scalable and creative solutions built to grow modern businesses.
@@ -114,7 +114,7 @@ export default function ServicesSection() {
                 <motion.div
                   whileHover={{ rotate: 6, scale: 1.1 }}
                   transition={{ type: "spring", stiffness: 200 }}
-                  className="absolute top-6 left-6 w-16 h-16 bg-[#f58b10] rounded-lg flex items-center justify-center text-white shadow-xl z-10"
+                  className="absolute top-6 left-6 w-16 h-16 bg-[#f58b10]  rounded-lg flex items-center justify-center text-white shadow-xl z-10"
                 >
                   <Icon size={32} />
                 </motion.div>

@@ -83,8 +83,8 @@ const Portfolio = () => {
               className={`px-6 py-2.5 text-[11px] font-bold tracking-widest border transition-all
                 ${
                   filter === cat
-                    ? "bg-[#ff6900] text-white border-[#ff6900]"
-                    : "bg-white text-gray-500 border-gray-100 shadow-sm hover:border-[#ff6900] hover:text-[#ff6900]"
+                    ? "bg-[#f58b10]  text-white border-[#f58b10] "
+                    : "bg-white text-gray-500 border-gray-100 shadow-sm hover:border-[#f58b10]  hover:text-[#f58b10] "
                 }`}
             >
               {cat}
@@ -117,14 +117,14 @@ const Portfolio = () => {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <div className="w-10 h-10 border border-[#ff6900] flex items-center justify-center text-[#ff6900] text-2xl font-light bg-black/10">
+                    <div className="w-10 h-10 border border-[#f58b10]  flex items-center justify-center text-[#f58b10]  text-2xl font-light bg-black/10">
                       +
                     </div>
                   </div>
                 </div>
 
                 {/* Bottom: Text Area - Hover pe green hoga */}
-                <div className="p-8 text-center transition-colors duration-300 group-hover:bg-[#ff6900]">
+                <div className="p-8 text-center transition-colors duration-300 group-hover:bg-[#f58b10] ">
                   <h3 className="text-lg font-bold text-gray-800 mb-2 transition-colors duration-300 group-hover:text-white">
                     {item.title}
                   </h3>

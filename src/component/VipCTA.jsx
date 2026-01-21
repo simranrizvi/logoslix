@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 const ImageCTA = () => {
   return (
@@ -26,7 +27,7 @@ const ImageCTA = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
           viewport={{ once: true }}
-          className="text-4xl lg:text-5xl text-[#ff6900] font-bold mb-6"
+          className="text-4xl lg:text-5xl text-[#f58b10]  font-bold mb-6"
         >
           Elevate Your Digital Presence
         </motion.h2>
@@ -49,19 +50,18 @@ const ImageCTA = () => {
           viewport={{ once: true }}
           className="flex flex-col sm:flex-row gap-5 justify-center"
         >
-          <a
-            href="#contact"
-            className="px-8 py-3 bg-white text-[#ff6900] font-semibold rounded shadow-lg hover:scale-105 transition"
-          >
-            Start Your Project
-          </a>
+        <Link href="/contact">
+  <button className="px-8 py-3 bg-white text-primary font-bold rounded-xl shadow-lg hover:scale-105 hover:shadow-primary/20 transition-all duration-300 cursor-pointer active:scale-95">
+    Start Your Project
+  </button>
+</Link>
 
-          <a
-            href="#audit"
-            className="px-8 py-3 border-2 border-white text-white font-semibold rounded  hover:text-[#ff6900] transition"
-          >
-            Schedule Free Consultation
-          </a>
+{/* Schedule Free Consultation - Outline Button */}
+<Link href="/consultation">
+  <button className="px-8 py-3 border-2 border-white text-white font-bold rounded-xl hover:bg-white hover:text-primary transition-all duration-300 cursor-pointer active:scale-95">
+    Schedule Free Consultation
+  </button>
+</Link>
         </motion.div>
       </div>
     </section>

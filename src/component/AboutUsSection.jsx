@@ -2,7 +2,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { ArrowRight, Sparkles, Award } from 'lucide-react';
+import { ArrowRight, Award, Star, Trophy, Medal, CheckCircle  } from 'lucide-react';
 
 const AboutUsSection = () => {
   const containerVariants = {
@@ -19,8 +19,8 @@ const AboutUsSection = () => {
   };
 
   return (
-    <section className="py-15 bg-white overflow-hidden">
-      <div className="container max-w-[90%] mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+    <section className="py-16 bg-white overflow-visible">
+      <div className="container max-w-[90%] mx-auto px-6 grid md:grid-cols-2 gap-16">
         
         {/* Left Side: Text Content */}
         <motion.div
@@ -28,40 +28,50 @@ const AboutUsSection = () => {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.4 }}
-          className="max-w-xl"
+          className="flex flex-col justify-start max-w-xl"
         >
-          <motion.div variants={itemVariants} className="flex items-center gap-3 mb-4">
-            
-          </motion.div>
-
           <motion.h2 
             variants={itemVariants}
-            className="text-4xl md:text-4xl font-bold text-black leading-tight mb-8"
+            className="text-4xl md:text-4xl font-bold text-black leading-tight mb-6"
           >
-            We Are The Architects Of Your <span className="text-primary">Digital Success.</span>
+            We Are The Architects Of Your <span className="text-[#f58b10] ">Digital Success.</span>
           </motion.h2>
 
           <motion.p 
             variants={itemVariants}
-            className="text-gray-600 text-[16px] leading-relaxed mb-8"
+            className="text-gray-600 text-[16px] leading-relaxed mb-6"
           >
-            Logoslix Solution is a visionary digital agency committed to crafting compelling online presences. With a blend of creative artistry and cutting-edge technology, we transform ideas into impactful digital realities.
+            We craft data-driven digital strategies tailored to your business goals for maximum online visibility and performance. Our expert team delivers high-quality designs, clean code, and scalable digital solutions that elevate your brand.
           </motion.p>
 
-          <motion.ul variants={containerVariants} className="space-y-4 mb-10">
-            <motion.li variants={itemVariants} className="flex items-center gap-3 text-gray-800 text-base font-medium">
-              <Sparkles size={20} className="text-[#F98E20] fill-[#F98E20]/20" />
-              Strategic & Innovative Solutions
-            </motion.li>
-            <motion.li variants={itemVariants} className="flex items-center gap-3 text-gray-800 text-base font-medium">
-              <Award size={20} className="text-[#F98E20] fill-[#F98E20]/20" />
-              Award-Winning Design & Development
-            </motion.li>
-          </motion.ul>
+          <motion.ul 
+  variants={containerVariants} 
+  className="space-y-4 mb-8"
+  initial="hidden"
+  whileInView="visible"
+  viewport={{ once: true, amount: 0.3 }}
+>
+  {[
+    { icon: Star, text: "Developing SEO-optimized websites that drive organic traffic." },
+    { icon: Trophy, text: "Boosting engagement, visibility, and business growth through smart strategies." },
+    { icon: Medal, text: "Award-winning designs and strategies for digital success." },
+    { icon: CheckCircle, text: "Proven results that drive measurable business growth." }
+  ].map((item, index) => (
+    <motion.li 
+      key={index}
+      variants={itemVariants} 
+      className="flex items-center gap-3 text-gray-600 text-[14px] "
+    >
+      <item.icon size={20} className="text-[#F98E20] fill-[#F98E20]/20" />
+      {item.text}
+    </motion.li>
+  ))}
+</motion.ul>
+
 
           <motion.button 
             variants={itemVariants}
-            className="group relative px-8 py-3 bg-[#ff6900] text-white font-bold rounded flex items-center gap-3 overflow-hidden shadow-lg hover:pr-12 transition-all active:scale-95"
+            className="group relative px-8 py-3 bg-[#f58b10]  text-white font-bold rounded flex items-center gap-3 overflow-hidden shadow-lg hover:pr-12 transition-all active:scale-95"
           >
             Learn More
             <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
@@ -83,7 +93,7 @@ const AboutUsSection = () => {
               src="/campaign-creators-gMsnXqILjp4-unsplash.webp"
               alt="Team Meeting"
               fill
-              className="object-cover  hover:grayscale-0 transition-all duration-700"
+              className="object-cover hover:grayscale-0 transition-all duration-700"
             />
           </motion.div>
 
@@ -109,7 +119,7 @@ const AboutUsSection = () => {
             whileInView={{ opacity: 1, y: 0, x: 0 }}
             transition={{ duration: 0.6, delay: 0.6, ease: "easeOut" }}
             viewport={{ once: true, amount: 0.5 }}
-            className="absolute -bottom-10 left-0 w-[180px] h-[120px] bg-orange-500 rounded-lg overflow-hidden shadow-xl border-4 border-white"
+            className="absolute -bottom-10 left-0 w-[180px] h-[120px] bg-[#f58b10]  rounded-lg overflow-hidden shadow-xl border-4 border-white"
           >
              <Image
                src="/will-francis-r02wxT3-PYw-unsplash.webp"

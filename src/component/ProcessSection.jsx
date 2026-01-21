@@ -85,7 +85,7 @@ export default function ProcessSection() {
           className="text-center mb-16"
         >
           <h2 className="text-3xl md:text-5xl font-bold text-gray-900">
-            How We <span className="bg-gradient-to-r from-[#f58b10] to-[#ff6b35] bg-clip-text text-transparent">Work</span>
+            How We <span className="bg-gradient-to-r from-[#f58b10]  to-[#ff6b35] bg-clip-text text-transparent">Work</span>
           </h2>
           <p className="max-w-xl mx-auto mt-4 text-gray-600">
             A refined process transparent, efficient, and results-driven.
@@ -136,7 +136,7 @@ export default function ProcessSection() {
                 {index < steps.length - 1 && (
                   <motion.div
                     animate={arrowAnim.animate}
-                    className="hidden md:block absolute top-1/2 -right-3 transform -translate-y-1/2 text-[#f58b10]"
+                    className="hidden md:block absolute top-1/2 -right-3 transform -translate-y-1/2 text-[#f58b10] "
                   >
                     <ArrowRight size={20} />
                   </motion.div>
@@ -146,7 +146,7 @@ export default function ProcessSection() {
                 {index < steps.length - 1 && (
                   <motion.div
                     animate={arrowAnimVertical.animate}
-                    className="md:hidden mt-6 flex justify-center text-[#f58b10]"
+                    className="md:hidden mt-6 flex justify-center text-[#f58b10] "
                   >
                     <ArrowDown size={20} />
                   </motion.div>

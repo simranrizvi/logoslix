@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { ArrowRight, Play } from "lucide-react";
 
 const HeroSection = () => {
@@ -12,13 +13,13 @@ const HeroSection = () => {
       {/* ===== Background Image with Black Overlay ===== */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/ChatGPT Image Jan 13, 2026, 12_22_25 AM.png"
+          src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?crop=entropy&cs=tinysrgb&fit=max&w=1600&q=80"
           alt="Digital Background"
           fill
           priority
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-black/20 "></div>
+        <div className="absolute inset-0 bg-black/40 "></div>
       </div>
 
       {/* ===== Content ===== */}
@@ -32,7 +33,7 @@ const HeroSection = () => {
             transition={{ duration: 0.5 }}
             className="mb-6 px-4 py-1.5 rounded-full border border-orange-500/30 bg-orange-500/10 backdrop-blur-md"
           >
-            <span className="text-orange-500 text-[11px] font-bold tracking-[3px] uppercase">
+            <span className="text-primary text-[11px] font-bold tracking-[3px] uppercase">
               Digital Excellence
             </span>
           </motion.div>
@@ -44,7 +45,7 @@ const HeroSection = () => {
             transition={{ duration: 0.7, delay: 0.2 }}
             className="text-4xl md:text-6xl font-bold !text-white mb-6 leading-tight"
           >
-            Build Your Digital <span className="text-orange-500"> Identity</span>
+            Build Your Digital <span className="text-primary"> Identity</span>
             <br />
             With Logoslix Solution
           </motion.h1>
@@ -67,10 +68,12 @@ const HeroSection = () => {
             transition={{ duration: 0.7, delay: 0.6 }}
             className="flex flex-col sm:flex-row gap-5"
           >
-            <button className="px-8 py-3.5 bg-orange-500 hover:bg-orange-600 text-black font-bold rounded-lg transition flex items-center gap-2">
-              Start a Project
-              <ArrowRight size={18} />
-            </button>
+            <Link href="/contact">
+  <button className="px-8 py-3.5 bg-primary cursor-pointer text-black font-bold rounded-lg transition-all duration-300 flex items-center gap-2 hover:opacity-90 hover:gap-3 group active:scale-95">
+    Start a Project
+    <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
+  </button>
+</Link>
 
             <button className="flex items-center gap-3 text-white font-semibold hover:text-orange-500 transition group">
               <div className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center group-hover:border-orange-500">

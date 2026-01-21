@@ -4,6 +4,7 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 
 export default function VIPServicesPage() {
@@ -87,41 +88,59 @@ export default function VIPServicesPage() {
   return (
     <main className="bg-white text-gray-900 min-h-screen">
       
-      {/* HERO SECTION */}
-      <section 
-  className="
-    relative min-h-[80vh] px-6 
-    flex items-center justify-center 
-    text-center bg-cover bg-fixed bg-center
-  "
-  style={{
-    backgroundImage:
-      "url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80')",
-  }}
->
-  {/* Overlay */}
-  <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-transparent"></div>
+     
+{/* HERO SECTION */}
+      <section className="relative min-h-[70vh] w-full flex items-center justify-center overflow-hidden bg-[#0a0a0a]">
+      {/* Optimized Background Image */}
+      <Image
+        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+        alt="Hero Background"
+        fill
+        priority // Yeh image ko sabse pehle load karega
+        className="object-cover object-center opacity-40"
+        quality={75}
+      />
 
-  {/* Content */}
-  <div className="relative z-10 max-w-5xl mx-auto">
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-    >
-      <span className="text-[#f58b10] text-[12px] font-black uppercase tracking-[0.6em] mb-4 block">
-        Premium Agency Experience
-      </span>
+      {/* Static Overlay - No complex gradients for faster paint */}
+      <div className="absolute inset-0 bg-black/10"></div>
 
-      <h1 className="text-white text-5xl md:text-8xl font-[1000] tracking-tighter leading-[0.9] uppercase">
-        Our Services
-      </h1>
-      <p className="text-white/80 max-w-2xl mx-auto mt-8 text-base md:text-lg">
- Explore our range of premium services designed to elevate your brand. From web design to digital marketing, every solution is tailored to <br/> deliver measurable results.
-</p>
-    </motion.div>
-  </div>
-</section>
+      {/* Content Container */}
+      <div className="relative z-10 max-w-5xl mx-auto px-6 items-center">
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }} // Boht fast fade-in
+        >
+          <motion.span 
+            initial={{ y: 10, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.4, ease: "easeOut" }}
+            className="text-primary  text-center text-[11px] font-black uppercase tracking-[0.5em] mb-4 block"
+          >
+            Premium Agency Experience
+          </motion.span>
+
+          <motion.h1 
+            initial={{ y: 15, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-primary font-heading font-black text-4xl md:text-6xl text-center tracking-tighter leading-none uppercase"
+          >
+            Our Services
+          </motion.h1>
+
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="text-white/90 max-w-2xl mx-auto text-center mt-6 text-base md:text-lg font-medium leading-relaxed"
+          >
+           Explore our range of premium services designed to elevate your brand. From web design to digital marketing, every solution is tailored to <br/> deliver measurable results.
+
+          </motion.p>
+        </motion.div>
+      </div>
+    </section>
 
       {/* SERVICES GRID */}
       <section className="py-16 px-4  bg-white">
