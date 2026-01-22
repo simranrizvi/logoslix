@@ -1,11 +1,9 @@
-// app/vip-services/page.tsx
 "use client";
 
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import Image from "next/image";
-
 
 export default function VIPServicesPage() {
   const services = [
@@ -18,6 +16,7 @@ export default function VIPServicesPage() {
         </svg>
       ),
       features: ["Mascot Logo", "3D Logo", "Minimal Design", "Emblem Logo"],
+     link: "/services/logo", // <-- ALAG LINK
       description:
         "Logoslixsolution specializes in world-class logo design services. We create distinctive brand identities that represent your vision.",
     },
@@ -30,6 +29,7 @@ export default function VIPServicesPage() {
         </svg>
       ),
       features: ["Responsive Design", "E-commerce", "CMS Solutions", "Web Development"],
+      link: "/services/website",
       description:
         "Delivering high-quality, professional web design services. We build responsive and performance-driven websites.",
     },
@@ -41,7 +41,8 @@ export default function VIPServicesPage() {
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
         </svg>
       ),
-      features: ["SEO & SEM", "PPC Management", "SMM Services", "Brand Promotion"],
+      features: ["Result Driven Marketing", "Targeted Audience Growth", "Conversion Focused Strategies", "Data Powered Campaigns"],
+      link: "/services/digital-marketing",
       description:
         "Performance-driven strategies to improve brand awareness, audience reach, and conversion rates globally.",
     },
@@ -54,124 +55,96 @@ export default function VIPServicesPage() {
         </svg>
       ),
       features: ["Business Cards", "Letterheads", "Custom Apparel", "Email Signatures"],
+      link: "/services/branding",
       description:
         "Polished and professional branding essentials that build trust and reinforce your company's credibility.",
     },
-  {
-  title: "Web Content Service",
-  image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=500&auto=format&fit=crop", // replace with relevant image
-  icon: (
-    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M8 12h8m-8 4h8m-8-8h8M4 6h16v12H4V6z"
-      />
-    </svg>
-  ),
-  features: [
-    "Web Content Creation",
-    "Content Marketing",
-    "Content Design",
-    "Content Planning & Content Strategy",
-   
-  ],
-  description:
-    "Logoslixsolution specializes in world-class content services. We create strategic, engaging content that represents your brand vision.",
-},
-
-
-
+    {
+      title: "Web Content Service",
+      image: "https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=500&auto=format&fit=crop",
+      icon: (
+        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h8m-8 4h8m-8-8h8M4 6h16v12H4V6z" />
+        </svg>
+      ),
+      features: ["Web Content Creation", "Content Marketing", "Content Design", "Content Planning & Strategy"],
+      link: "/services/web-content-services",
+      description:
+        "Logoslixsolution specializes in world-class content services. We create strategic, engaging content that represents your brand vision.",
+    },
+    {
+      title: "Social Media Marketing & Management",
+      image: "https://images.unsplash.com/photo-1531497865143-6f6f8a0b36e0?q=80&w=500&auto=format&fit=crop",
+      icon: (
+        <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2v-5a2 2 0 00-2-2h-1l-1 3H7l-1-3H5a2 2 0 00-2 2v5a2 2 0 002 2z" />
+        </svg>
+      ),
+      features: ["Content Creation & Scheduling", "Audience Engagement", "Analytics & Reporting", "Ad Campaign Management"],
+      link: "/services/social-media-marketing",
+      description:
+        "Strategic social media management that grows your online presence, engages your audience, and drives measurable results.",
+    },
   ];
 
   return (
     <main className="bg-white text-gray-900 min-h-screen">
-      
-     
-{/* HERO SECTION */}
-      <section className="relative min-h-[70vh] w-full flex items-center justify-center overflow-hidden bg-[#0a0a0a]">
-      {/* Optimized Background Image */}
-      <Image
-        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
-        alt="Hero Background"
-        fill
-        priority // Yeh image ko sabse pehle load karega
-        className="object-cover object-center opacity-40"
-        quality={75}
-      />
-
-      {/* Static Overlay - No complex gradients for faster paint */}
-      <div className="absolute inset-0 bg-black/10"></div>
-
-      {/* Content Container */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 items-center">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3 }} // Boht fast fade-in
-        >
-          <motion.span 
-            initial={{ y: 10, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            className="text-primary  text-center text-[11px] font-black uppercase tracking-[0.5em] mb-4 block"
-          >
-            Premium Agency Experience
-          </motion.span>
-
-          <motion.h1 
-            initial={{ y: 15, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-primary font-heading font-black text-4xl md:text-6xl text-center tracking-tighter leading-none uppercase"
-          >
+      {/* HERO SECTION */}
+      <section className="relative min-h-[60vh] w-full flex items-center justify-center overflow-hidden bg-[#0a0a0a] px-4 sm:px-6">
+        <Image
+          src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
+          alt="Hero Background"
+          fill
+          priority
+          className="object-cover object-center opacity-40"
+          quality={75}
+        />
+        <div className="absolute inset-0 bg-black/10 "></div>
+        <div className="relative z-10 max-w-4xl mt-20 text-center ">
+          <motion.span className="hidden lg:block text-[#f58b10] text-[11px] font-black uppercase tracking-[0.5em] mb-4">
+  Premium Agency Experience
+</motion.span>
+          <motion.h1 className="text-[#f58b10] font-heading font-black text-3xl sm:text-4xl md:text-5xl text-center tracking-tighter leading-tight uppercase">
             Our Services
           </motion.h1>
-
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-white/90 max-w-2xl mx-auto text-center mt-6 text-base md:text-lg font-medium leading-relaxed"
-          >
-           Explore our range of premium services designed to elevate your brand. From web design to digital marketing, every solution is tailored to <br/> deliver measurable results.
-
+          <motion.p className="text-white/90 max-w-2xl mx-auto text-center mt-4 text-sm sm:text-base md:text-lg font-medium leading-relaxed">
+            Explore our range of premium services designed to elevate your brand. From web design to digital marketing, every solution is tailored to deliver measurable results.
           </motion.p>
-        </motion.div>
-      </div>
-    </section>
+        </div>
+      </section>
 
       {/* SERVICES GRID */}
-      <section className="py-16 px-4  bg-white">
+      <section className="py-12 sm:py-16 px-4 bg-white">
         <div className="container mx-auto max-w-6xl">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
             {services.map((service, idx) => (
               <div
                 key={idx}
-                className="card-hover group animate-slide-up bg-white rounded-2xl overflow-hidden border-2 border-gray-200 hover:border-[#f58b10]"
-                style={{ animationDelay: `${(idx + 1) * 0.1}s` }}
+                className="flex flex-col bg-white rounded-2xl overflow-hidden border border-gray-200 hover:border-[#f58b10] transition-all duration-300"
               >
-                <div className="relative h-56 overflow-hidden">
+                {/* IMAGE */}
+                <div className="relative h-48 sm:h-56 overflow-hidden flex-shrink-0">
                   <img
                     src={service.image}
                     alt={service.title}
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
-                  <div className="absolute top-4 right-4 w-12 h-12 bg-[#f58b10] rounded-xl flex items-center justify-center shadow-xl">
+                  <div className="absolute top-3 right-3 w-10 h-10 sm:w-12 sm:h-12 bg-[#f58b10] rounded-xl flex items-center justify-center shadow-md">
                     {service.icon}
                   </div>
-                  <div className="absolute bottom-4 left-4">
-                    <h3 className="text-2xl font-black uppercase text-white">{service.title}</h3>
+                  <div className="absolute bottom-3 left-3">
+                    <h3 className="text-lg sm:text-xl font-black uppercase text-white">{service.title}</h3>
                   </div>
                 </div>
-                <div className="p-6">
-                  <p className="text-gray-600 text-sm leading-relaxed mb-5">{service.description}</p>
-                  <div className="grid grid-cols-2 gap-3 mb-6">
+
+                {/* CONTENT */}
+                <div className="p-4 sm:p-6 flex flex-col flex-grow">
+                  <p className="text-gray-600 text-sm sm:text-base leading-relaxed mb-4 flex-grow">{service.description}</p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 mb-4">
                     {service.features.map((feature, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs font-semibold text-gray-700">
-                        <svg className="w-4 h-4 text-[#f58b10] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                      <div key={i} className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-gray-700">
+                        <svg className="w-3 h-3 sm:w-4 sm:h-4 text-[#f58b10] flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                           <path
                             fillRule="evenodd"
                             d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
@@ -182,14 +155,14 @@ export default function VIPServicesPage() {
                       </div>
                     ))}
                   </div>
-                  <Link href="/contact">
-                  <button className="w-full py-3 px-4 cursor-pointer bg-[#f58b10] text-white rounded font-bold text-sm  shadow-lg hover:bg-[#d97a0e] transition-all flex items-center justify-center gap-2 group/btn">
-                    Book Your Service
-                    <svg className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                  </button>
-                 </Link>
+                  <Link href={service.link}>
+                    <button className="w-full py-2 sm:py-3 px-4 cursor-pointer bg-[#f58b10] text-white rounded font-bold text-sm sm:text-base shadow hover:bg-[#d97a0e] transition-all flex items-center justify-center gap-2">
+                      View Details
+                      <svg className="w-3 h-3 sm:w-4 sm:h-4 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                      </svg>
+                    </button>
+                  </Link>
                 </div>
               </div>
             ))}

@@ -127,7 +127,7 @@ const PricingPage = () => {
             initial={{ y: 10, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="text-primary  text-center text-[11px] font-black uppercase tracking-[0.5em] mb-4 block"
+            className="text-primary hidden lg:block  text-center text-[11px] font-black uppercase tracking-[0.5em] mb-4 block"
           >
             Premium Agency Experience
           </motion.span>
