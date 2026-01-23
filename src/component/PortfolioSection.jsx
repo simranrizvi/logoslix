@@ -9,12 +9,12 @@ const Portfolio = () => {
 
   const projects = [
     // LOGO
-    { id: 1, title: "Creative Logo Design", tags: "Logo Branding", category: "LOGO", img: "homeimg/logo1.webp" },
-    { id: 2, title: "Modern Logo", tags: "Minimal Logo", category: "LOGO", img: "homeimg/logo7.webp" },
-    { id: 3, title: "Luxury Brand Logo", tags: "Premium Branding", category: "LOGO", img: "homeimg/logo3.webp" },
-    { id: 4, title: "Startup Logo", tags: "Business Identity", category: "LOGO", img: "homeimg/logo4.webp" },
-    { id: 5, title: "Corporate Logo", tags: "Professional Logo", category: "LOGO", img: "homeimg/logo5.webp" },
-    { id: 6, title: "Corporate Logo", tags: "Professional Logo", category: "LOGO", img: "homeimg/logo8 (1).webp" },
+    { id: 1,  category: "LOGO", img: "homeimg/logo1.webp" },
+    { id: 2,  category: "LOGO", img: "homeimg/logo7.webp" },
+    { id: 3,  category: "LOGO", img: "homeimg/logo3.webp" },
+    { id: 4,  category: "LOGO", img: "homeimg/logo4.webp" },
+    { id: 5,  category: "LOGO", img: "homeimg/logo5.webp" },
+    { id: 6,  category: "LOGO", img: "homeimg/logo8 (1).webp" },
 
     // WORDPRESS
     { id: 7, title: "WordPress Business Website", tags: "WordPress Website", category: "WORDPRESS", img: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=500" },

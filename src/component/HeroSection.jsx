@@ -78,12 +78,7 @@ const HeroSection = () => {
               </button>
             </Link>
 
-            <button className="flex items-center gap-3 text-white font-semibold hover:text-orange-500 transition group">
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-white/40 flex items-center justify-center group-hover:border-orange-500 transition-colors">
-                <Play size={14} fill="white" className="ml-0.5 sm:ml-1" />
-              </div>
-              Watch Showreel
-            </button>
+           
           </motion.div>
 
         </div>

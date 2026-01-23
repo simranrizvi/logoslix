@@ -4,85 +4,233 @@ import Link from "next/link";
 import Image from "next/image";
 import { 
   Monitor, Palette, CreditCard, Layout, FileText, 
-  ShoppingCart, Globe, Share2, Search, Target, Layers,
-  CheckCircle2, Phone, MessageCircle,Shield,Star,Crown
+  ShoppingCart, Globe, Share2, Layers,
+  CheckCircle2, Shield, Star, Crown
 } from 'lucide-react';
 
-import { motion } from "framer-motion";
-
 const PricingPage = () => {
-  // 1. State for Dynamic Tabs
   const [activeTab, setActiveTab] = useState('WEB DESIGN');
 
-  // 2. Pricing Data
- const pricingData = {
-  'WEB DESIGN': [
-    { name: 'BASIC', price: '599', features: ['Up To 3 Web Pages', 'Responsive Layout'] },
-    { name: 'STANDARD', price: '999', features: ['Up To 7 Pages', 'SEO Ready'] },
-    { name: 'PREMIUM', price: '1499', features: ['Up To 12 Pages', 'Unlimited Revisions'] },
-  ],
+  const pricingData = {
+    'WEB DESIGN': [
+      { 
+        name: 'BASIC', price: '299', 
+        features: [
+          { text: 'Up To 1 Web Page', type: 'feature' },
+          { text: '3 sliding Banners', type: 'feature' },
+          { text: 'Contact/Querry Form', type: 'feature' },
+          { text: 'Social Media Integration', type: 'feature' },
+          { text: 'Upto 3 revision', type: 'feature' },
+        
+          { text: 'Responsive Layout', type: 'feature' },
+          { text: 'Google Map Integration', type: 'feature' },
+          { text: '48 To 78 Hours TAT', type: 'feature' },
+          { text: 'Admin panel', type: 'feature' },
+          { text: '100% Unique Design', type: 'feature' }
+        ] 
+      },
+      { 
+        name: 'STANDARD', price: '499', 
+        features: [
+          { text: 'Up To 3 Pages', type: 'feature' },
+          { text: '3 sliding Banners', type: 'feature' },
+          { text: 'Contact/Querry Form', type: 'feature' },
+          { text: 'Social Media Integration', type: 'feature' },
+          { text: 'Upto 5 revision', type: 'feature' },
+         
+          { text: 'Responsive Layout', type: 'feature' },
+          { text: 'Google Map Integration', type: 'feature' },
+          { text: '48 To 78 Hours TAT', type: 'feature' },
+          { text: 'Admin panel', type: 'feature' },
+          { text: '100% Satisfaction Gaurant', type: 'feature' }
+        ] 
+      },
+      { 
+        name: 'PREMIUM', price: '999', 
+        features: [
+          { text: 'Up To 5 Pages', type: 'feature' },
+          { text: 'Animations', type: 'feature' },
+          { text: 'Parallax Effect', type: 'feature' },
+          { text: 'Basics SEO Setups', type: 'feature' },
+          { text: 'Upto 5 revision', type: 'feature' },
+        
+          { text: 'Responsive Layout', type: 'feature' },
+          { text: 'Google Map Integration', type: 'feature' },
+          { text: 'Complete Deployment', type: 'feature' },
+          { text: 'Admin panel', type: 'feature' }
+        ] 
+      },
+    ],
 
-  'LOGO DESIGN': [
-    { name: 'STARTER', price: '199', features: ['2 Concepts', '2 Revisions'] },
-    { name: 'PRO', price: '399', features: ['4 Concepts', 'Unlimited Revisions'] },
-    { name: 'ENTERPRISE', price: '699', features: ['8 Concepts', 'Brand Kit'] },
-  ],
+    'LOGO DESIGN': [
+      { 
+        name: 'BASIC', price: '99', 
+        features: [
+          { text: '2 design concepts', type: 'feature' },
+          { text: 'Unlimited Revisions', type: 'feature' },
+          { text: '20 to 24 hours TAT', type: 'feature' },
+          { text: 'LOGO TYPE INCLUDED', type: 'heading' },
+          { text: 'lettermark', type: 'feature' },
+          { text: 'wordmark', type: 'feature' },
+          { text: 'FILE FORMATS', type: 'heading' },
+          { text: 'JPEG, PNG, Ai', type: 'feature' }
+        ] 
+      },
+      { 
+        name: 'STANDARD', price: '149', 
+        features: [
+          { text: '2 design concepts', type: 'feature' },
+          { text: 'Unlimited Revisions', type: 'feature' },
+          { text: '20 to 24 hours TAT', type: 'feature' },
+          { text: 'LOGO TYPE INCLUDED', type: 'heading' },
+          { text: 'Pictorial', type: 'feature' },
+          { text: 'Iconic', type: 'feature' },
+          { text: 'Emblem', type: 'feature' },
+          { text: 'Combined', type: 'feature' },
+          { text: 'FILE FORMATS', type: 'heading' },
+          { text: 'JPEG, PNG, PDF and Ai', type: 'feature' }
+        ] 
+      },
+      { 
+        name: 'PREMIUM', price: '199', 
+        features: [
+          { text: '2 design concepts', type: 'feature' },
+          { text: 'Unlimited Revisions', type: 'feature' },
+          { text: '20 to 24 hours TAT', type: 'feature' },
+          { text: 'LOGO TYPE INCLUDED', type: 'heading' },
+          { text: 'Mascot', type: 'feature' },
+          { text: 'Abstract', type: 'feature' },
+          { text: 'All Logo Types', type: 'feature' },
+          { text: 'FILE FORMATS', type: 'heading' },
+          { text: 'JPEG, PNG, SVG, PDF, PSD, Ai', type: 'feature' }
+        ] 
+      },
+    ],
 
-  'BUSINESS CARDS': [
-    { name: 'BASIC', price: '99', features: ['1 Design', 'Print Ready'] },
-    { name: 'STANDARD', price: '199', features: ['2 Designs', 'Both Sides'] },
-    { name: 'PREMIUM', price: '299', features: ['3 Designs', 'Premium Finish'] },
-  ],
+    'BUSINESS CARDS': [
+      { 
+        name: 'BASIC', price: '99', 
+        features: [
+          { text: 'Quantity: 250', type: 'feature' },
+          { text: 'CARD DETAILS', type: 'heading' },
+          { text: 'Side: Single | Double', type: 'feature' },
+          { text: 'Material: Glossy | Matte', type: 'feature' },
+          { text: 'SERVICES', type: 'heading' },
+          { text: 'Designing, Printing & Delivery', type: 'feature' }
+        ] 
+      },
+      { 
+        name: 'STANDARD', price: '149', 
+        features: [
+          { text: 'Quantity: 500', type: 'feature' },
+          { text: 'CARD DETAILS', type: 'heading' },
+          { text: 'Side: Single | Double', type: 'feature' },
+          { text: 'Material: Glossy | Matte', type: 'feature' },
+          { text: 'Designing, Printing & Delivery', type: 'feature' }
+        ] 
+      },
+      { 
+        name: 'PREMIUM', price: '199', 
+        features: [
+          { text: 'Quantity: 1000', type: 'feature' },
+          { text: 'CARD DETAILS', type: 'heading' },
+          { text: 'Side: Single | Double', type: 'feature' },
+          { text: 'Material: Glossy | Matte', type: 'feature' },
+          { text: 'Designing, Printing & Delivery', type: 'feature' }
+        ] 
+      },
+    ],
 
-  'BRANDING': [
-    { name: 'STARTER', price: '499', features: ['Logo', 'Color Palette'] },
-    { name: 'STANDARD', price: '999', features: ['Logo', 'Stationery'] },
-    { name: 'PREMIUM', price: '1499', features: ['Full Brand Kit'] },
-  ],
+    'BRANDING': [
+      { 
+        name: 'STARTER', price: '499', 
+        features: [
+          { text: 'Basic Logo Design', type: 'feature' },
+          { text: 'SOCIAL MEDIA', type: 'heading' },
+          { text: 'Profile: FB, IG, TW, LI', type: 'feature' },
+          { text: 'STATIONERY', type: 'heading' },
+          { text: 'Business Card Design', type: 'feature' },
+          { text: 'Email Signature', type: 'feature' }
+        ] 
+      },
+      { 
+        name: 'STANDARD', price: '999', 
+        features: [
+          { text: 'Basic Logo Design', type: 'feature' },
+          { text: 'STATIONERY', type: 'heading' },
+          { text: 'Letterhead Design', type: 'feature' },
+          { text: 'Business Card Design', type: 'feature' },
+          { text: 'Email Signature', type: 'feature' }
+        ] 
+      },
+      { 
+        name: 'PREMIUM', price: '1499', 
+        features: [
+          { text: 'Basic Logo Design', type: 'feature' },
+          { text: 'STATIONERY', type: 'heading' },
+          { text: 'Letterhead Design', type: 'feature' },
+          { text: 'Business Card Design', type: 'feature' },
+          { text: 'Email Signature', type: 'feature' },
+          { text: 'ADDITIONAL', type: 'heading' },
+          { text: 'Notepad Design', type: 'feature' },
+          { text: 'Flyer | Broucher', type: 'feature' },
+          { text: 'T-shirt Design', type: 'feature' }
+        ] 
+      },
+    ],
 
-  'WEB CONTENT': [
-    { name: 'BASIC', price: '149', features: ['3 Pages Content'] },
-    { name: 'STANDARD', price: '299', features: ['7 Pages Content'] },
-    { name: 'PREMIUM', price: '499', features: ['SEO Optimized Content'] },
-  ],
+    'WEB CONTENT': [
+      { 
+        name: 'BASIC', price: '99', 
+        features: [
+          { text: 'Creative & Professional', type: 'feature' },
+          { text: 'QUALITY CHECK', type: 'heading' },
+          { text: '100% Original Content', type: 'feature' },
+          { text: '100% Plagiarism FREE', type: 'feature' },
+          { text: '0% Mistakes Guarantee', type: 'feature' },
+          { text: 'Proofing by Experts', type: 'feature' }
+        ] 
+      },
+      { 
+        name: 'STANDARD', price: '199', 
+        features: [
+          { text: 'Entire Site Content', type: 'feature' },
+          { text: 'SEO & QUALITY', type: 'heading' },
+          { text: 'SEO Friendly Content', type: 'feature' },
+          { text: '100% Plagiarism FREE', type: 'feature' },
+          { text: '0% Mistakes Guarantee', type: 'feature' }
+        ] 
+      },
+      { 
+        name: 'PREMIUM', price: '299', 
+        features: [
+          { text: 'Entire Site Content', type: 'feature' },
+          { text: 'ADD-ONS', type: 'heading' },
+          { text: '3 Relevant Blogs', type: 'feature' },
+          { text: 'Blog Pictures Creation', type: 'feature' },
+          { text: 'SEO Friendly', type: 'feature' }
+        ] 
+      },
+    ],
 
-  'ECOMMERCE STORE': [
-    { name: 'STARTER', price: '999', features: ['10 Products', 'Payment Setup'] },
-    { name: 'STANDARD', price: '1999', features: ['50 Products', 'Admin Panel'] },
-    { name: 'PREMIUM', price: '2999', features: ['Unlimited Products'] },
-  ],
+    'DOMAIN AND HOSTING': [
+      { name: 'BASIC', price: '199', features: [{text:'Domain', type:'feature'}, {text:'Hosting', type:'feature'}, {text:'SSL Certificate', type:'feature'}] },
+      { name: 'STANDARD', price: '349', features: [{text:'Domain', type:'feature'}, {text:'Hosting', type:'feature'}, {text:'SSL Certificate', type:'feature'}] },
+      { name: 'PREMIUM', price: '449', features: [{text:'Domain', type:'feature'}, {text:'Hosting', type:'feature'}, {text:'SSL Certificate', type:'feature'}] },
+    ],
 
-  'DOMAIN AND HOSTING': [
-    { name: 'BASIC', price: '99', features: ['1 Year Domain'] },
-    { name: 'STANDARD', price: '199', features: ['Domain + Hosting'] },
-    { name: 'PREMIUM', price: '299', features: ['SSL + Email'] },
-  ],
+    'SMM': [
+      { name: 'BASIC - 3 MONTHS', price: '599', features: [{text:'ACCOUNT CREATION', type:'heading'},{text:'Facebook', type:'feature'},{text:'Instagram', type:'feature'},{text:'Twitter', type:'feature'},{text:'Pinterest', type:'feature'}, {text:'COVER PHOTO', type:'heading'}, {text:'Facebook', type:'feature'}, {text:'Twitter', type:'feature'}, {text:'Pinterest', type:'feature'}, {text:'CONTENT CREATION', type:'heading'},{text:'3 Posts per week', type:'feature'},{text:'Copywriting', type:'feature'},{text:'Visual designs', type:'feature'},{text:'Query and comments reply', type:'feature'},{text:'Business Page Optimization', type:'feature'},{text:'Monthly Progress Report', type:'feature'},{text:'Paid Ads NOT included', type:'feature'}] },
+      { name: 'STANDARD - 6 MONTHS', price: '999 - SAVE 200', features: [{text:'ACCOUNT CREATION', type:'heading'},{text:'Facebook', type:'feature'},{text:'Instagram', type:'feature'},{text:'Twitter', type:'feature'},{text:'Pinterest', type:'feature'}, {text:'COVER PHOTO', type:'heading'}, {text:'Facebook', type:'feature'}, {text:'Twitter', type:'feature'}, {text:'Pinterest', type:'feature'}, {text:'CONTENT CREATION', type:'heading'},{text:'3 Posts per week', type:'feature'},{text:'Copywriting', type:'feature'},{text:'Visual designs', type:'feature'},{text:'Query and comments reply', type:'feature'},{text:'Business Page Optimization', type:'feature'},{text:'Monthly Progress Report', type:'feature'},{text:'Paid Ads NOT included', type:'feature'}] },
+      { name: 'PREMIUM - 12 MONTHS', price: '1499 - SAVE 500', features: [{text:'ACCOUNT CREATION', type:'heading'},{text:'Facebook', type:'feature'},{text:'Instagram', type:'feature'},{text:'Twitter', type:'feature'},{text:'Pinterest', type:'feature'}, {text:'COVER PHOTO', type:'heading'}, {text:'Facebook', type:'feature'}, {text:'Twitter', type:'feature'}, {text:'Pinterest', type:'feature'}, {text:'CONTENT CREATION', type:'heading'},{text:'3 Posts per week', type:'feature'},{text:'Copywriting', type:'feature'},{text:'Visual designs', type:'feature'},{text:'Query and comments reply', type:'feature'},{text:'Business Page Optimization', type:'feature'},{text:'Monthly Progress Report', type:'feature'},{text:'Paid Ads NOT included', type:'feature'}] },
+    ],
 
-  'SMM': [
-    { name: 'STARTER', price: '299', features: ['5 Posts / Week'] },
-    { name: 'STANDARD', price: '599', features: ['Daily Posts'] },
-    { name: 'PREMIUM', price: '999', features: ['Ads + Analytics'] },
-  ],
-
-  'SEO': [
-    { name: 'BASIC', price: '399', features: ['On Page SEO'] },
-    { name: 'STANDARD', price: '699', features: ['On + Off Page'] },
-    { name: 'PREMIUM', price: '999', features: ['Monthly Reports'] },
-  ],
-
-  'PPC': [
-    { name: 'STARTER', price: '299', features: ['Google Ads Setup'] },
-    { name: 'STANDARD', price: '599', features: ['Ads + Optimization'] },
-    { name: 'PREMIUM', price: '999', features: ['Scaling Campaigns'] },
-  ],
-
-  'COMBO PLAN': [
-    { name: 'STARTER', price: '1499', features: ['Web + Logo'] },
-    { name: 'STANDARD', price: '2499', features: ['Web + Logo + SEO'] },
-    { name: 'PREMIUM', price: '3499', features: ['All Services Included'] },
-  ],
-};
-
+    'COMBO PLAN': [
+      { name: 'BASIC', price: '499', features: [{text:'02 Logo Concepts', type:'feature'},{text:'250 Business Cards', type:'feature'},{text:'Single Web Page', type:'feature'},{text:'Web Copy (Text)', type:'feature'},{text:'Domain & Hosting + SSL', type:'feature'}] },
+      { name: 'STANDARD', price: '899', features: [{text:'02 Logo Concepts', type:'feature'},{text:'500 Business Cards', type:'feature'},{text:'Multi Web Page', type:'feature'},{text:'Web Copy (Text)', type:'feature'},{text:'Domain & Hosting + SSL', type:'feature'}] },
+      { name: 'PREMIUM', price: '1199', features: [{text:'02 Logo Concepts', type:'feature'},{text:'500 Business Cards', type:'feature'},{text:'Multi Web Page', type:'feature'},{text:'Web Copy (Text)', type:'feature'},{text:'Domain & Hosting + SSL', type:'feature'},{text:'Basic SEO Setup', type:'feature'},{text:'Google Listing', type:'feature'},{text:'Zoho Business Email', type:'feature'}] },
+    ],
+  };
 
   const tabs = [
     { id: 'WEB DESIGN', icon: <Monitor size={16} /> },
@@ -90,145 +238,85 @@ const PricingPage = () => {
     { id: 'BUSINESS CARDS', icon: <CreditCard size={16} /> },
     { id: 'BRANDING', icon: <Layers size={16} /> },
     { id: 'WEB CONTENT', icon: <FileText size={16} /> },
-    { id: 'ECOMMERCE STORE', icon: <ShoppingCart size={16} /> },
     { id: 'DOMAIN AND HOSTING', icon: <Globe size={16} /> },
     { id: 'SMM', icon: <Share2 size={16} /> },
-    { id: 'SEO', icon: <Search size={16} /> },
-    { id: 'PPC', icon: <Target size={16} /> },
     { id: 'COMBO PLAN', icon: <Layout size={16} /> },
   ];
 
   return (
-    <div className="min-h-screen bg-white font-sans">
-      
+    <div className="min-h-screen bg-white">
       {/* HERO SECTION */}
-      <section className="relative min-h-[70vh] w-full flex items-center justify-center overflow-hidden bg-[#0a0a0a]">
-      {/* Optimized Background Image */}
-      <Image
-        src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"
-        alt="Hero Background"
-        fill
-        priority // Yeh image ko sabse pehle load karega
-        className="object-cover object-center opacity-40"
-        quality={75}
-      />
-
-      {/* Static Overlay - No complex gradients for faster paint */}
-      <div className="absolute inset-0 bg-black/10"></div>
-
-      {/* Content Container */}
-      <div className="relative z-10 max-w-5xl mx-auto px-6 items-center">
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.3 }} // Boht fast fade-in
-        >
-          <motion.span 
-            initial={{ y: 10, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.4, ease: "easeOut" }}
-            className="text-primary hidden lg:block  text-center text-[11px] font-black uppercase tracking-[0.5em] mb-4 block"
-          >
-            Premium Agency Experience
-          </motion.span>
-
-          <motion.h1 
-            initial={{ y: 15, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-primary font-heading font-black text-4xl md:text-6xl text-center tracking-tighter leading-none uppercase"
-          >
-            Pricing
-          </motion.h1>
-
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="text-white/90 max-w-2xl mx-auto text-center mt-6 text-base md:text-lg font-medium leading-relaxed"
-          >
-            Simple, transparent pricing designed to match your goals.  
-            No hidden fees — just premium digital solutions that deliver results.
-          </motion.p>
-        </motion.div>
-      </div>
-    </section>
-
+      <section className="relative min-h-[60vh] flex items-center justify-center bg-black">
+        <Image src="https://images.unsplash.com/photo-1497366216548-37526070297c" alt="Pricing" fill className="object-cover opacity-40" priority />
+        <div className="relative z-10 text-center px-4">
+          <h1 className="text-white text-4xl md:text-5xl font-black uppercase">Pricing</h1>
+          <p className="text-white/80 mt-4">Clear pricing. No surprises.</p>
+        </div>
+      </section>
 
       {/* PRICING SECTION */}
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-2xl font-bold text-gray-800 uppercase">Invest In Your Brand With Confidence</h2>
-          <h3 className="text-3xl font-black text-[#f58b10] mt-2 mb-4 uppercase">
-            Clear Pricing. No Surprises. Only Results.
-          </h3>
-          <p className="text-gray-500 mb-10">We Provide The Most Flexible Design Packages</p>
-
-          {/* DYNAMIC TABS */}
-          <div className="flex flex-wrap justify-center gap-2 mb-12 max-w-5xl mx-auto">
-            {tabs.map((tab) => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 cursor-pointer text-xs font-bold border transition-all duration-300 flex items-center gap-2
-                  ${activeTab === tab.id 
-                    ? 'bg-[#f58b10] text-white border-[#f58b10]' 
-                    : 'text-gray-700 border-[#f58b10] hover:bg-[#f58b10] hover:text-white'}`}
-              >
+      <section className="py-20">
+        <div className="max-w-6xl mx-auto px-4 text-center">
+          
+          {/* TABS */}
+          <div className="flex flex-wrap justify-center gap-3 mb-12">
+            {tabs.map(tab => (
+              <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`px-4 py-2 text-xs font-bold border flex items-center gap-2 transition ${activeTab === tab.id ? "bg-[#f58b10] text-white border-[#f58b10]" : "border-[#f58b10] text-gray-700 hover:bg-[#f58b10] hover:text-white"}`}>
                 {tab.icon} {tab.id}
               </button>
             ))}
           </div>
 
-          {/* PRICING CARDS */}
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {(pricingData[activeTab] || pricingData['WEB DESIGN']).map((plan, index) => (
-              <div key={index} className=" border-2 border-[#f58b10] rounded-sm p-8 relative
-    transition-all duration-300 ease-out shadow-2xl
-    hover:-translate-y-3 hover:shadow-2xl
-    flex flex-col items-center">
-                {/* Icon based on plan index */}
+          {/* CARDS */}
+          <div className="grid md:grid-cols-3 gap-8">
+            {(pricingData[activeTab] || []).map((plan, index) => (
+             <div
+  key={index}
+  className={`relative border-2 p-8 flex flex-col items-center transition min-h-[510px]
+   ${index === 1
+  ? "border-[#f58b10] scale-105 z-10 bg-white shadow-[0_15px_40px_-5px_rgba(245,139,16,0.4)]"
+  : "border-[#f58b10] shadow-lg hover:-translate-y-2"
+}`}
+>
                 <div className="mb-4">
-                    {index === 0 && <Shield size={48} className="text-orange-500" />}
-                    {index === 1 && <Star size={48} className="text-orange-500" />}
-                    {index === 2 && <Crown size={48} className="text-orange-500" />}
+                  {index === 0 && <Shield size={48} className="text-[#f58b10]" />}
+                  {index === 1 && (
+  <span className="absolute -top-4 px-4 py-1 text-xs font-black text-white bg-[#f58b10] rounded-full shadow-[0_10px_25px_rgba(245,139,16,0.45)]">
+    MOST POPULAR
+  </span>
+)}
+                  {index === 2 && <Crown size={48} className="text-[#f58b10]" />}
                 </div>
 
-                <h4 className="text-2xl font-bold text-gray-800 mb-2">{plan.name}</h4>
-                <div className="text-4xl font-black text-[#f58b10] mb-6">${plan.price}</div>
+                <h3 className="text-2xl font-bold">{plan.name}</h3>
+                <div className="text-4xl font-black text-[#f58b10] my-4">${plan.price}</div>
 
-                <ul className="text-left w-full space-y-3 mb-8">
-                  {plan.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-start gap-2 text-sm text-gray-600 border-l-2 border-[#f58b10] pl-3">
-                      <CheckCircle2 size={14} className="text-[#f58b10] mt-0.5 shrink-0" />
-                      {feature}
-                    </li>
+                {/* FEATURES LIST WITH CONDITIONAL HEADINGS */}
+                <ul className="w-full text-left space-y-3 mb-8 max-h-[200px] overflow-y-auto pr-2 scroll-primary">
+                  {plan.features.map((f, i) => (
+                    f.type === 'heading' ? (
+                      <li key={i} className="pt-4 pb-1 text-xs font-black text-black uppercase tracking-widest border-b border-gray-100">
+                        {f.text}
+                      </li>
+                    ) : (
+                      <li key={i} className="flex gap-2 text-sm text-gray-600 border-l-2 border-[#f58b10] pl-3">
+                        <CheckCircle2 size={14} className="text-[#f58b10] mt-1 shrink-0" />
+                        {f.text}
+                      </li>
+                    )
                   ))}
                 </ul>
 
-                <Link href="/contact">
-  <button className="bg-[#f58b10] cursor-pointer text-white font-bold py-3 px-10 rounded-full hover:bg-opacity-90 transition-all mt-auto">
-    Book Now
-  </button>
-</Link>
-
-                <div className="mt-6 w-full pt-4 border-t flex justify-between text-[10px] font-bold text-gray-700">
-                    <div className="flex flex-col items-start leading-tight">
-                        <span>SPEAK WITH US?</span>
-                        <span className="text-blue-600">(240) 319-4630</span>
-                    </div>
-                    <div className="flex flex-col items-end leading-tight">
-                        <span>WANT TO DISCUSS</span>
-                        <span className="text-blue-600 uppercase">Live Chat Now</span>
-                    </div>
-                </div>
+                <Link href="/contact" className="mt-auto w-full">
+                  <button className="w-full bg-[#f58b10] text-white py-3 rounded-full font-bold hover:opacity-90 transition">
+                    Book Now
+                  </button>
+                </Link>
               </div>
             ))}
           </div>
         </div>
       </section>
-
-      
     </div>
   );
 };

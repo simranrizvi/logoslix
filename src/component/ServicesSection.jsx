@@ -30,10 +30,10 @@ const services = [
     img: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&h=600&fit=crop",
   },
   {
-    title: "Digital Advertising",
+    title: "Digital Marketing",
     Icon: LineChart,
     description: "Data-driven marketing strategies to grow your presence.",
-    link: "/services/digital-marketing",
+    link: "/services/degital-marketing",
     img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop",
   },
   {
@@ -80,7 +80,8 @@ export default function ServicesSection() {
             What We <span className="text-[#f58b10]">Offer</span>
           </h2>
           <p className="max-w-2xl mx-auto mt-3 text-gray-600 text-sm sm:text-base md:text-lg">
-            Smart, scalable and creative solutions built to grow modern businesses.
+            Smart, scalable and creative solutions built to grow modern
+            businesses.
           </p>
         </motion.div>
 
@@ -133,7 +134,7 @@ export default function ServicesSection() {
                 </p>
                 {link ? (
                   <Link href={link} className="mt-auto">
-                    <button className="flex items-center gap-2 text-gray-500 hover:text-[#f58b10] font-semibold text-sm sm:text-base w-full justify-center">
+                    <button className="flex items-center cursor-pointer gap-2 text-gray-500 hover:text-[#f58b10] font-semibold text-sm sm:text-base w-full justify-center">
                       READ MORE
                       <ArrowRight size={16} className="sm:w-4 sm:h-4" />
                     </button>

@@ -16,7 +16,7 @@ const outfit = Outfit({
 });
 
 export const metadata = {
-  title: "DigiPlus | Premium Agency",
+  title: "logoslix",
   description: "High-quality digital solutions",
 };
 
