@@ -1,5 +1,6 @@
 "use client";
 import React, { useState } from 'react';
+import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { 
@@ -249,8 +250,8 @@ const PricingPage = () => {
       <section className="relative min-h-[60vh] flex items-center justify-center bg-black">
         <Image src="https://images.unsplash.com/photo-1497366216548-37526070297c" alt="Pricing" fill className="object-cover opacity-40" priority />
         <div className="relative z-10 text-center px-4">
-          <h1 className="text-white text-4xl md:text-5xl font-black uppercase">Pricing</h1>
-          <p className="text-white/80 mt-4">Clear pricing. No surprises.</p>
+          <h1 className="text-[#f58b10] text-4xl md:text-5xl font-black uppercase">Pricing</h1>
+           <motion.p className="text-white/90 max-w-2xl mx-auto text-center mt-4 text-sm sm:text-base md:text-lg font-medium leading-relaxed">Choose the perfect plan that fits your business needs. Transparent pricing with no hidden costs just quality results</motion.p>
         </div>
       </section>
 
