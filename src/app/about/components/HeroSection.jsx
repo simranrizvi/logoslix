@@ -14,7 +14,7 @@ export default function HeroSection() {
               </h2>
               
               <p className="mt-4 md:mt-6 text-gray-700 text-base sm:text-lg leading-relaxed max-w-full md:max-w-md font-medium font-sans">
-                LOGOSLIXSOLUTION IS A DIGITAL AGENCY SPECIALIZED IN LOGO, WEBSITE AND MUCH MORE. 
+                <span className='font-bold text-gray-900'>LOGOSLIXSOLUTION IS A DIGITAL AGENCY SPECIALIZED IN LOGO, WEBSITE AND MUCH MORE. </span>
                 We don't just build digital experiences we elevate brands through creative intelligence and lasting client partnerships.
               </p>
             </div>

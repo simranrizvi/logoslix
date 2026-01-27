@@ -34,7 +34,7 @@ export default function VIPServicesPage() {
         "Delivering high-quality, professional web design services. We build responsive and performance-driven websites.",
     },
     {
-      title: "Digital Marketing",
+      title: "Degital Marketing",
       image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=500&auto=format&fit=crop",
       icon: (
         <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -42,7 +42,7 @@ export default function VIPServicesPage() {
         </svg>
       ),
       features: ["Result Driven Marketing", "Targeted Audience Growth", "Conversion Focused Strategies", "Data Powered Campaigns"],
-      link: "/services/digital-marketing",
+      link: "/services/degital-marketing",
       description:
         "Performance-driven strategies to improve brand awareness, audience reach, and conversion rates globally.",
     },

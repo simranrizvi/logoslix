@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 const Portfolio = () => {
   const [filter, setFilter] = useState("LOGO");
 
-  const categories = ["LOGO", "BUSINESS_CARD", "WORDPRESS"];
+  const categories = ["LOGO", "BUSINESS_CARD", "WEBSITE"];
 
   const projects = [
     // LOGO
@@ -17,12 +17,18 @@ const Portfolio = () => {
     { id: 6,  category: "LOGO", img: "homeimg/logo8 (1).webp" },
 
     // WORDPRESS
-    { id: 7, title: "WordPress Business Website", tags: "WordPress Website", category: "WORDPRESS", img: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?w=500" },
-    { id: 8, title: "E-commerce WordPress", tags: "WooCommerce Store", category: "WORDPRESS", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500" },
-
+    { id: 7, title: "E-commerce Website", tags: "Store", category: "WEBSITE", img: "/homeimg/image.webp" },
+    { id: 8, title: " Business Website", tags: " Website", category: "WEBSITE", img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=500" },
+{ 
+  id: 9, 
+  title: "SaaS Website", 
+  tags: "Software", 
+  category: "WEBSITE", 
+  img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500" 
+},
     // BUSINESS CARD
-    { id: 9, title: "Professional Business Card", tags: "Business Card Design", category: "BUSINESS_CARD", img: "https://images.unsplash.com/photo-1607083206173-0a8f45bbf9c2?w=500" },
-    { id: 10, title: "Minimal Business Card", tags: "Clean Design", category: "BUSINESS_CARD", img: "https://images.unsplash.com/photo-1616628182504-8e16f5b1b845?w=500" },
+    { id: 10, title: "Professional Business Card", tags: "Business Card Design", category: "BUSINESS_CARD", img: "https://images.unsplash.com/photo-1607083206173-0a8f45bbf9c2?w=500" },
+    { id: 11, title: "Minimal Business Card", tags: "Clean Design", category: "BUSINESS_CARD", img: "https://images.unsplash.com/photo-1616628182504-8e16f5b1b845?w=500" },
   ];
 
   const filteredProjects = projects.filter(item => item.category === filter);
