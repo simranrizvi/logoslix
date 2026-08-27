@@ -84,7 +84,7 @@ const Footer = () => {
               <li className="flex items-start justify-center sm:justify-start gap-4">
                 <MapPin className="text-[#ff6900]" size={20} />
                 <span className="text-gray-400 text-sm">
-                  55 Main Street, 2nd block Melbourne, Australia
+                  Gulshan e Iqbal Karachi
                 </span>
               </li>
               <li className="flex items-center justify-center sm:justify-start gap-4">
