@@ -109,7 +109,7 @@ export default function VIPContactPage() {
       <section className="w-full h-[300px] sm:h-[400px] relative mt-6">
         <iframe
           title="Map"
-          src="https://www.google.com/maps?q=Ahmedabad,+India&output=embed"
+          src="https://www.google.com/maps?q=Gulahan,+karachi&output=embed"
           className="w-full h-full border-0"
           allowFullScreen
           loading="lazy"
